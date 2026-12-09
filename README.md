@@ -1,18 +1,31 @@
-# ML TOOLBOX
+# ML Toolbox
 
-## Dependencies
+Three desktop interfaces let you explore PyCaret experiments on example datasets. Start with a question about a table of observations, then open the tool for its task.
 
- - pip install tk==0.1.0
- - pip install pycaret[analysis, models, tuners, parallel]
+| Task | Run from the repository root | Data used by the interface |
+| --- | --- | --- |
+| Regression or classification | `python ml_toolbox1.py` | Predict charges in `insurance` or the class label in `diabetes` |
+| Time-series forecasting | `python ml_toolbox2.py` | Compare forecasts on the `airline` series with a three-period forecast horizon |
+| Clustering or anomaly detection | `python ml_toolbox3.py` | Select models and initialize PyCaret with `jewellery` or `anomaly` |
 
 ## Installation
 
-- python -m pip install --upgrade pip
-- pip install -r requirements.txt
+Use a Python environment compatible with PyCaret 3.3.2 and a graphical desktop with Tk. From an activated virtual environment, install the [project requirements](requirements.txt).
 
-## Regression & Classification ( ML_Toolbox1.py )
+```sh
+python -m pip install -r requirements.txt
+python ml_toolbox1.py
+```
 
-### Regession supported models
+## First experiment
+
+In the supervised tool, choose two regression models and click **Run Comparison**. The script loads the PyCaret insurance dataset, sets `charges` as the target and compares the selected models. You can request residual or prediction error plots. Keep the terminal open for the model output. PyCaret's example dataset loader needs access to its data source on the first run.
+
+The scripts load the dataset names listed above directly. To use your own table, change the relevant dataset-loading and setup calls, including the target for a supervised experiment. The clustering and anomaly panels currently collect choices and initialize PyCaret. Their run buttons do not yet fit or rank the selected models.
+
+## Regression & Classification (`ml_toolbox1.py`)
+
+### Regression model choices
 
 - Linear Regression (lr)
 - Lasso Regression (lasso)
@@ -44,10 +57,10 @@
 - Stacking Regressor (stacking)
 - Voting Regressor (voting)
 
-### Classification supported models
+### Classification model choices
 
 - Logistic Regression (lr)
-- K Neightbors Classifier (knn)
+- K Neighbors Classifier (knn)
 - Gaussian Naive Bayes (nb)
 - Decision Tree Classifier (dt)
 - SVM - Linear Kernel (svm)
@@ -58,7 +71,7 @@
 - Random Forest Classifier (rf)
 - Quadratic Discriminant Analysis (qda)
 - Ada Boost Classifier (ada)
-- Grandient Boost Classifier (bgc)
+- Gradient Boost Classifier (bgc)
 - Linear Discriminant Analysis (lda)
 - Extra Trees Classifier (et)
 - Extreme Gradient Boosting (xgboost)
@@ -66,13 +79,11 @@
 - CatBoost Classifier (catboost)
 - Dummy Classifier (dummy)
 
-### Execution
 
-- python ML_Toolbox1.py
 
-## Time Series ( ML_Toolbox2.py )
+## Time Series (`ml_toolbox2.py`)
 
-### Time Series Supported Models
+### Forecasting model choices
 
 - Naive Forecaster (naive)
 - Grand Means Forecaster (grand_means)
@@ -108,13 +119,11 @@
 - Light Gradient Boosting w/ Cond. Deseasonalize & Detrending (lightgbm_cds_dt)
 - CatBoost Regressor w/ Cond. Deseasonalize & Detrending (catboost_cds_dt)
 
-### Execution
 
-- python ML_Toolbox2.py
 
-## Clustering & Anomaly Detection ( ML_Toolbox3.py )
+## Clustering & Anomaly Detection (`ml_toolbox3.py`)
 
-### Clustering supported models
+### Clustering model choices
 
 - K-Means Clustering (kmeans)
 - Affinity Propagation (ap)
@@ -126,9 +135,9 @@
 - Birch Clustering (birch)
 - K-Modes Clustering (kmodes)
 
-### Anomaly Detection Supported Models
+### Anomaly detection model choices
 
-- Angle-base Outlier Detection (abod)
+- Angle-based Outlier Detection (abod)
 - Clustering-Based Local Outlier (cluster)
 - Connectivity-Based Local Outlier (cof)
 - Isolation Forest (iforest)
@@ -141,6 +150,6 @@
 - Subspace Outlier Detection (sod)
 - Stochastic Outlier Selection (sos)
 
-### Execution
+## License
 
-- python ML_Toolbox3.py
+The original ML Toolbox code is licensed under the GNU Affero General Public License, version 3 only (`AGPL-3.0-only`). See the [full license](LICENSE). PyCaret, other third-party libraries and datasets you load retain their respective licenses and attribution requirements.
