@@ -8,7 +8,11 @@ Three desktop interfaces let you explore PyCaret experiments on example datasets
 | Time-series forecasting | `python ml_toolbox2.py` | Compare forecasts on the `airline` series with a three-period forecast horizon |
 | Clustering or anomaly detection | `python ml_toolbox3.py` | Select models and initialize PyCaret with `jewellery` or `anomaly` |
 
-## Installation
+## Installation status
+
+The current requirements cannot resolve together. PyCaret 3.3.2's `parallel` extra requires Werkzeug earlier than 3.0, while this repository requires Werkzeug 3.1.8 or later. A compatible dependency set is needed before starting a fresh installation. [Project requirements](requirements.txt) · [PyCaret 3.3.2 on PyPI](https://pypi.org/project/pycaret/3.3.2/)
+
+## Application entry point
 
 Use a Python environment compatible with PyCaret 3.3.2 and a graphical desktop with Tk. From an activated virtual environment, install the [project requirements](requirements.txt).
 
